@@ -1,0 +1,113 @@
+{
+  "boxes": {
+    "A": {
+      "tag": "K",
+      "cap": {
+        "durable": 2,
+        "ordinary": 9
+      }
+    },
+    "B": {
+      "tag": "K",
+      "cap": {
+        "durable": 1,
+        "ordinary": 9
+      }
+    }
+  },
+  "clock": {
+    "old": [
+      0,
+      0
+    ],
+    "new": [
+      -2,
+      1
+    ]
+  },
+  "rack": [
+    {
+      "span": [
+        2,
+        6
+      ],
+      "hot": true
+    },
+    {
+      "span": [
+        7,
+        10
+      ],
+      "hot": false
+    }
+  ],
+  "reads": [
+    {
+      "box": "A",
+      "boot": 2,
+      "local": [
+        4,
+        7
+      ],
+      "position": "rack"
+    },
+    {
+      "box": "B",
+      "boot": 6,
+      "local": [
+        2,
+        5
+      ],
+      "position": "cabinet"
+    }
+  ],
+  "events": [
+    [
+      "reserve",
+      "A",
+      "display",
+      8
+    ],
+    [
+      "request",
+      "A",
+      "durable",
+      7
+    ],
+    [
+      "validateClock",
+      "A",
+      2,
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      "receipt",
+      "A",
+      "display",
+      8
+    ],
+    [
+      "request",
+      "A",
+      "durable",
+      9
+    ],
+    [
+      "return",
+      "A",
+      "display",
+      10
+    ]
+  ],
+  "control": {
+    "missedOpening": [
+      4,
+      9
+    ],
+    "independentBox": "B"
+  },
+  "reviewSlots": 1
+}
