@@ -1,0 +1,2121 @@
+{
+  "startedAt": "2026-12-02T16:33:57.424Z",
+  "stateDir": "/workspace/.ledger/drill",
+  "beats": [
+    {
+      "name": "m6 温区读头 rack-a（A 的 rack 热/冷段与本地 [6,9]）",
+      "ok": true,
+      "ms": 32,
+      "detail": {
+        "panelStatus": 201,
+        "ingested": 1,
+        "linked": true
+      }
+    },
+    {
+      "name": "m8 借还窗口 B 普通用途证书 B-normal",
+      "ok": true,
+      "ms": 32,
+      "detail": {
+        "panelStatus": 201,
+        "certs": [
+          "B:B-normal",
+          "C:C-normal"
+        ]
+      }
+    },
+    {
+      "name": "m9 预约 display → A（票 T-display-A-morning）",
+      "ok": true,
+      "ms": 10,
+      "detail": {
+        "ticket": "T-display-A-morning",
+        "qualification": "eligible"
+      }
+    },
+    {
+      "name": "m13 耐久组请求 durable（截止 28）",
+      "ok": true,
+      "ms": 8,
+      "detail": {
+        "A": "ambiguous",
+        "B": "unrated",
+        "C": "eligible"
+      }
+    },
+    {
+      "name": "m15 换盒 display A→B + 车辆清单 + B 提前备装实收 staging-B",
+      "ok": true,
+      "ms": 61,
+      "detail": {
+        "oldTicket": "T-display-A-morning:superseded",
+        "newTicket": "T-display-B-replace:active",
+        "stageCommand": "observed",
+        "panelStatus": 201,
+        "receipt": [
+          {
+            "type": "stage",
+            "id": "ho-78c9325d",
+            "box": "B",
+            "key": "read-12",
+            "proof": "staging-B"
+          }
+        ],
+        "listFurthest": "staged"
+      }
+    },
+    {
+      "name": "m16 请求 side → C；m20 独立路线交接 C-normal",
+      "ok": true,
+      "ms": 20,
+      "detail": {
+        "ticket": "T-side-C",
+        "dispatchStatus": "applied"
+      }
+    },
+    {
+      "name": "m18 安排 A 复核 [18,24)，命令号 bench-proof；验证幂等/409",
+      "ok": true,
+      "ms": 22,
+      "detail": {
+        "id": "rev-7999f275",
+        "commandId": "bench-proof",
+        "phase": "accepted",
+        "duplicateOutcome": "duplicate",
+        "duplicatePhase": "accepted",
+        "sameIdDifferentSubject": "COMMAND_ID_CONFLICT"
+      }
+    },
+    {
+      "name": "m20 温区网关重启 boot 1→2，旧游标失效；接班人 recover",
+      "ok": true,
+      "ms": 53,
+      "detail": {
+        "rebootBoot": 2,
+        "thermalGenerations": [
+          2
+        ],
+        "unfinishedReviews": [
+          {
+            "id": "rev-7999f275",
+            "box": "A",
+            "status": "booked"
+          }
+        ],
+        "thermalIngestedAfterReboot": 0
+      }
+    },
+    {
+      "name": "m24 投放 clockVerified read-12（offset [0,0]，calibration-24）并同步",
+      "ok": true,
+      "ms": 22,
+      "detail": {
+        "panelStatus": 201,
+        "reviewStatus": "confirmed",
+        "offset": [
+          0,
+          0
+        ],
+        "verdict": "eligible",
+        "coldMax": 2
+      }
+    },
+    {
+      "name": "m26 A 借出给 endurance（loan-A26）",
+      "ok": true,
+      "ms": 42,
+      "detail": {
+        "commandPhase": "observed",
+        "panelStatus": 201,
+        "receipts": [
+          {
+            "type": "loan",
+            "id": "ho-dde6aad9",
+            "box": "A",
+            "key": "loan-a",
+            "proof": "loan-A26"
+          }
+        ],
+        "boxStatus": "loaned"
+      }
+    },
+    {
+      "name": "m27 B 装车签收 loaded-b / vehicle-D30（show-1）",
+      "ok": true,
+      "ms": 42,
+      "detail": {
+        "commandPhase": "observed",
+        "panelStatus": 201,
+        "receipts": [
+          {
+            "type": "load",
+            "id": "ho-81007165",
+            "box": "B",
+            "key": "loaded-b",
+            "proof": "vehicle-D30"
+          }
+        ],
+        "furthest": "signed",
+        "consumerRows": [
+          {
+            "trip": "show-1",
+            "order": "display",
+            "boxSerial": "A",
+            "loadedProof": null
+          },
+          {
+            "trip": "show-1",
+            "order": "display",
+            "boxSerial": "B",
+            "loadedProof": "vehicle-D30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "m29 迟到 openingObserved open-late [3,6] → 冲突单与出借依据链",
+      "ok": true,
+      "ms": 25,
+      "detail": {
+        "discrepancyId": "D-001",
+        "primary": "A",
+        "linkBoxes": [
+          "A:strong",
+          "B:strong"
+        ],
+        "traceSteps": 6
+      }
+    },
+    {
+      "name": "m36 B 办理真实退回 returned-b / return-B36",
+      "ok": true,
+      "ms": 38,
+      "detail": {
+        "commandPhase": "observed",
+        "panelStatus": 201,
+        "receipts": [
+          {
+            "type": "return",
+            "id": "ho-1c7d3033",
+            "box": "B",
+            "key": "returned-b",
+            "proof": "return-B36"
+          }
+        ],
+        "furthest": "released",
+        "rows": [
+          {
+            "box": "A",
+            "status": "prior-unsigned",
+            "loadedProof": null,
+            "returnProof": null
+          },
+          {
+            "box": "B",
+            "status": "released",
+            "loadedProof": "vehicle-D30",
+            "returnProof": "return-B36"
+          }
+        ]
+      }
+    },
+    {
+      "name": "m45 冲突处置：A 耐久退回凭单 RETURN-A-45，冲突闭环",
+      "ok": true,
+      "ms": 17,
+      "detail": {
+        "discrepancy": "D-001",
+        "status": "disposed",
+        "returnHandover": "ho-a09354ef",
+        "boxA": "returned"
+      }
+    }
+  ],
+  "devices": {
+    "urls": {
+      "thermal": "http://127.0.0.1:45821",
+      "counter": "http://127.0.0.1:40169"
+    }
+  },
+  "eligibility": {
+    "displayAat9": "eligible",
+    "beforeReview": {
+      "A": {
+        "verdict": "ambiguous",
+        "cold": {
+          "min": 0,
+          "max": 3,
+          "perBoot": [
+            {
+              "boot": "bootA",
+              "drift": [
+                -2,
+                1
+              ],
+              "min": 0,
+              "max": 3,
+              "atMin": -2,
+              "atMax": 1
+            }
+          ]
+        },
+        "limit": 2,
+        "reasons": [
+          "冷藏暴露可行范围 [0, 3] 跨过 durable 额度 2：同一 boot 的共享偏移未收窄，不能核定；需复核工位回证 clockVerified"
+        ]
+      },
+      "B": {
+        "verdict": "unrated",
+        "cold": {
+          "min": 3,
+          "max": 3,
+          "perBoot": [
+            {
+              "boot": "bootB",
+              "drift": [
+                0,
+                0
+              ],
+              "min": 3,
+              "max": 3,
+              "atMin": 0,
+              "atMax": 0
+            }
+          ]
+        },
+        "limit": 0,
+        "reasons": [
+          "盒 B 没有 durable 等级额度（limits.durable=0）也没有该等级现场证书"
+        ]
+      },
+      "C": {
+        "verdict": "eligible",
+        "cold": {
+          "min": 0,
+          "max": 0,
+          "perBoot": []
+        },
+        "limit": 1
+      }
+    },
+    "afterReview": {
+      "verdict": "eligible",
+      "cold": {
+        "min": 2,
+        "max": 2,
+        "perBoot": [
+          {
+            "boot": "bootA",
+            "drift": [
+              0,
+              0
+            ],
+            "min": 2,
+            "max": 2,
+            "atMin": 0,
+            "atMax": 0
+          }
+        ]
+      },
+      "limit": 2,
+      "proof": {
+        "offset": [
+          0,
+          0
+        ],
+        "narrowed": [
+          0,
+          0
+        ],
+        "proof": "calibration-24",
+        "receiptKey": "read-12",
+        "at": 24,
+        "evidenceId": "ev-4-read-12"
+      },
+      "driftBefore": [
+        -2,
+        1
+      ],
+      "driftAfter": [
+        0,
+        0
+      ],
+      "receipts": [
+        {
+          "type": "review-confirmed",
+          "id": "rev-7999f275",
+          "box": "A",
+          "proof": "calibration-24",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "reviewCommand": {
+      "id": "rev-7999f275",
+      "commandId": "bench-proof",
+      "phase": "accepted",
+      "duplicateOutcome": "duplicate",
+      "duplicatePhase": "accepted",
+      "sameIdDifferentSubject": "COMMAND_ID_CONFLICT"
+    },
+    "successorRecovery": {
+      "rebootBoot": 2,
+      "thermalGenerations": [
+        2
+      ],
+      "unfinishedReviews": [
+        {
+          "id": "rev-7999f275",
+          "box": "A",
+          "status": "booked"
+        }
+      ],
+      "thermalIngestedAfterReboot": 0
+    }
+  },
+  "listAfterLoad": {
+    "trip": "show-1",
+    "exists": true,
+    "order": "display",
+    "signed": true,
+    "furthestStep": "signed",
+    "furthestLabel": "车辆已签收实体（vehicle-D30），清单生效",
+    "rows": [
+      {
+        "id": "row-prior-show-1",
+        "trip": "show-1",
+        "order": "display",
+        "boxSerial": "A",
+        "loadedProof": null,
+        "role": "prior",
+        "status": "prior-unsigned",
+        "stagedProof": null,
+        "returnProof": null,
+        "linkedRowId": null,
+        "note": "consumer.json 沿用的上一轮样例行；合同允许 loadedProof 为 null",
+        "createdAt": "2026-12-02T16:33:57.589Z",
+        "fields": {
+          "trip": "show-1",
+          "order": "display",
+          "boxSerial": "A",
+          "loadedProof": null
+        },
+        "usability": {
+          "step": "prepared",
+          "label": "清单已登记，尚无现场回证",
+          "level": 1
+        },
+        "eligibility": {
+          "verdict": "eligible",
+          "grade": "ordinary",
+          "reasons": [
+            "冷藏暴露联合范围 [2, 2] 分钟，保守上界 2 ≤ ordinary 额度 9"
+          ]
+        },
+        "openConflict": null,
+        "usableNow": false
+      },
+      {
+        "id": "row-show-1-mx6cie3x-1",
+        "trip": "show-1",
+        "order": "display",
+        "boxSerial": "B",
+        "loadedProof": "vehicle-D30",
+        "role": "primary",
+        "status": "signed",
+        "stagedProof": "staging-B",
+        "stagedMinute": 15,
+        "returnProof": null,
+        "returnMinute": null,
+        "linkedRowId": null,
+        "note": "交接前替换：原票 T-display-A-morning（A）已失效；展陈台授权交接前替换；A 转唯一复核工位消除时钟歧义",
+        "createdAt": "2026-12-02T16:33:57.741Z",
+        "loadedMinute": 27,
+        "fields": {
+          "trip": "show-1",
+          "order": "display",
+          "boxSerial": "B",
+          "loadedProof": "vehicle-D30"
+        },
+        "usability": {
+          "step": "signed",
+          "label": "车辆已签收实体（vehicle-D30），清单生效",
+          "level": 3
+        },
+        "eligibility": {
+          "verdict": "eligible",
+          "grade": "ordinary",
+          "reasons": [
+            "冷藏暴露联合范围 [3, 3] 分钟，保守上界 3 ≤ ordinary 额度 9"
+          ]
+        },
+        "openConflict": null,
+        "usableNow": true
+      }
+    ],
+    "consumerRows": [
+      {
+        "trip": "show-1",
+        "order": "display",
+        "boxSerial": "A",
+        "loadedProof": null
+      },
+      {
+        "trip": "show-1",
+        "order": "display",
+        "boxSerial": "B",
+        "loadedProof": "vehicle-D30"
+      }
+    ]
+  },
+  "conflict": {
+    "discrepancyId": "D-001",
+    "status": "open",
+    "evidenceKey": "open-late",
+    "primaryBox": "A",
+    "links": [
+      {
+        "box": "A",
+        "runtimeStatus": "loaned",
+        "order": "endurance",
+        "trip": null,
+        "confidence": "strong",
+        "reasons": [
+          "迟到区间 [3,6] 与该盒读头记录在历史漂移范围内最长可重合 2 分钟",
+          "迟到区间与该盒已确认装入位置的温区段相交（位置关联成立）",
+          "证据来自温区/复核仪，且该设备的复核对象就是此盒"
+        ],
+        "temporal": [
+          {
+            "boot": "bootA",
+            "local": [
+              6,
+              9
+            ],
+            "current": {
+              "min": 0,
+              "max": 0,
+              "possible": false
+            },
+            "historical": {
+              "min": 0,
+              "max": 2,
+              "possible": true
+            }
+          }
+        ]
+      },
+      {
+        "box": "B",
+        "runtimeStatus": "loaded",
+        "order": "display",
+        "trip": "show-1",
+        "confidence": "strong",
+        "reasons": [
+          "迟到区间 [3,6] 与该盒读头记录在历史漂移范围内最长可重合 2 分钟",
+          "按已收窄时钟仍有最多 2 分钟重合",
+          "迟到区间与该盒已确认装入位置的温区段相交（位置关联成立）"
+        ],
+        "temporal": [
+          {
+            "boot": "bootB",
+            "local": [
+              2,
+              5
+            ],
+            "current": {
+              "min": 2,
+              "max": 2,
+              "possible": true
+            },
+            "historical": {
+              "min": 2,
+              "max": 2,
+              "possible": true
+            }
+          }
+        ]
+      }
+    ],
+    "basisTrace": [
+      {
+        "rank": 10,
+        "minute": 13,
+        "step": "order-request",
+        "detail": "订单 endurance（durable，截止 28）到场请求",
+        "source": "case.events"
+      },
+      {
+        "rank": 30,
+        "minute": 18,
+        "step": "review-scheduled",
+        "detail": "唯一复核工位 1 预约时段 [18, 24)，请求号 bench-proof",
+        "id": "rev-7999f275",
+        "commandId": "bench-proof",
+        "port": 1,
+        "slot": [
+          18,
+          24
+        ],
+        "source": "ledger.reviews + device.commands"
+      },
+      {
+        "rank": 40,
+        "minute": 20,
+        "step": "gateway-generation-change",
+        "detail": "温区读头网关换代 boot→2，旧事件游标失效；命令与回证绑定保留，接班人按新 boot 续办",
+        "boot": 2,
+        "source": "device /events 409"
+      },
+      {
+        "rank": 50,
+        "minute": 24,
+        "step": "review-receipt",
+        "detail": "工位确认回证 read-12（calibration-24）：offset=[0,0]，漂移 [-2, 1] → [0, 0]",
+        "id": "rev-7999f275",
+        "receiptKey": "read-12",
+        "proof": "calibration-24",
+        "source": "thermal event clockVerified"
+      },
+      {
+        "rank": 60,
+        "minute": 24,
+        "step": "eligibility-established",
+        "detail": "按回证后偏移重算冷藏暴露 {\"min\":2,\"max\":2,\"perBoot\":[{\"boot\":\"bootA\",\"drift\":[0,0],\"min\":2,\"max\":2,\"atMin\":0,\"atMax\":0}]}，对照 durable 额度 2：eligible（复核前为 ambiguous，冷藏界 {\"min\":0,\"max\":3,\"perBoot\":[{\"boot\":\"bootA\",\"drift\":[-2,1],\"min\":0,\"max\":3,\"atMin\":-2,\"atMax\":1}]}）",
+        "verdictBefore": "ambiguous",
+        "verdictAfter": "eligible",
+        "coldBefore": {
+          "min": 0,
+          "max": 3,
+          "perBoot": [
+            {
+              "boot": "bootA",
+              "drift": [
+                -2,
+                1
+              ],
+              "min": 0,
+              "max": 3,
+              "atMin": -2,
+              "atMax": 1
+            }
+          ]
+        },
+        "coldAfter": {
+          "min": 2,
+          "max": 2,
+          "perBoot": [
+            {
+              "boot": "bootA",
+              "drift": [
+                0,
+                0
+              ],
+              "min": 2,
+              "max": 2,
+              "atMin": 0,
+              "atMax": 0
+            }
+          ]
+        },
+        "limit": 2,
+        "source": "ledger.eligibility"
+      },
+      {
+        "rank": 70,
+        "minute": 26,
+        "step": "handover",
+        "detail": "现场回证 loan-a（loan-A26）生效：loan A→订单 endurance",
+        "id": "ho-dde6aad9",
+        "kind": "loan",
+        "commandId": "loan-A-endurance",
+        "status": "applied",
+        "receipt": {
+          "key": "loan-a",
+          "proof": "loan-A26"
+        },
+        "slip": null,
+        "source": "counter event"
+      }
+    ],
+    "traceText": " 1. [13] order-request：订单 endurance（durable，截止 28）到场请求\n 2. [18] review-scheduled：唯一复核工位 1 预约时段 [18, 24)，请求号 bench-proof\n 3. [20] gateway-generation-change：温区读头网关换代 boot→2，旧事件游标失效；命令与回证绑定保留，接班人按新 boot 续办\n 4. [24] review-receipt：工位确认回证 read-12（calibration-24）：offset=[0,0]，漂移 [-2, 1] → [0, 0]\n 5. [24] eligibility-established：按回证后偏移重算冷藏暴露 {\"min\":2,\"max\":2,\"perBoot\":[{\"boot\":\"bootA\",\"drift\":[0,0],\"min\":2,\"max\":2,\"atMin\":0,\"atMax\":0}]}，对照 durable 额度 2：eligible（复核前为 ambiguous，冷藏界 {\"min\":0,\"max\":3,\"perBoot\":[{\"boot\":\"bootA\",\"drift\":[-2,1],\"min\":0,\"max\":3,\"atMin\":-2,\"atMax\":1}]}）\n 6. [26] handover：现场回证 loan-a（loan-A26）生效：loan A→订单 endurance",
+    "syncDiscrepancies": [
+      "D-001"
+    ]
+  },
+  "listAfterReturn": {
+    "trip": "show-1",
+    "exists": true,
+    "order": "display",
+    "signed": true,
+    "furthestStep": "released",
+    "furthestLabel": "已签收 vehicle-D30 且已退回 return-B36，实体释放",
+    "rows": [
+      {
+        "id": "row-prior-show-1",
+        "trip": "show-1",
+        "order": "display",
+        "boxSerial": "A",
+        "loadedProof": null,
+        "role": "prior",
+        "status": "prior-unsigned",
+        "stagedProof": null,
+        "returnProof": null,
+        "linkedRowId": null,
+        "note": "consumer.json 沿用的上一轮样例行；合同允许 loadedProof 为 null",
+        "createdAt": "2026-12-02T16:33:57.589Z",
+        "fields": {
+          "trip": "show-1",
+          "order": "display",
+          "boxSerial": "A",
+          "loadedProof": null
+        },
+        "usability": {
+          "step": "prepared",
+          "label": "清单已登记，尚无现场回证",
+          "level": 1
+        },
+        "eligibility": {
+          "verdict": "eligible",
+          "grade": "ordinary",
+          "reasons": [
+            "冷藏暴露联合范围 [2, 2] 分钟，保守上界 2 ≤ ordinary 额度 9"
+          ]
+        },
+        "openConflict": {
+          "id": "D-001",
+          "evidenceKey": "open-late",
+          "status": "open"
+        },
+        "usableNow": false
+      },
+      {
+        "id": "row-show-1-mx6cie3x-1",
+        "trip": "show-1",
+        "order": "display",
+        "boxSerial": "B",
+        "loadedProof": "vehicle-D30",
+        "role": "primary",
+        "status": "released",
+        "stagedProof": "staging-B",
+        "stagedMinute": 15,
+        "returnProof": "return-B36",
+        "returnMinute": 36,
+        "linkedRowId": null,
+        "note": "交接前替换：原票 T-display-A-morning（A）已失效；展陈台授权交接前替换；A 转唯一复核工位消除时钟歧义",
+        "createdAt": "2026-12-02T16:33:57.741Z",
+        "loadedMinute": 27,
+        "fields": {
+          "trip": "show-1",
+          "order": "display",
+          "boxSerial": "B",
+          "loadedProof": "vehicle-D30"
+        },
+        "usability": {
+          "step": "released",
+          "label": "已签收 vehicle-D30 且已退回 return-B36，实体释放",
+          "level": 4
+        },
+        "eligibility": {
+          "verdict": "eligible",
+          "grade": "ordinary",
+          "reasons": [
+            "冷藏暴露联合范围 [3, 3] 分钟，保守上界 3 ≤ ordinary 额度 9"
+          ]
+        },
+        "openConflict": {
+          "id": "D-001",
+          "evidenceKey": "open-late",
+          "status": "open"
+        },
+        "usableNow": false
+      }
+    ],
+    "consumerRows": [
+      {
+        "trip": "show-1",
+        "order": "display",
+        "boxSerial": "A",
+        "loadedProof": null
+      },
+      {
+        "trip": "show-1",
+        "order": "display",
+        "boxSerial": "B",
+        "loadedProof": "vehicle-D30"
+      }
+    ]
+  },
+  "conflictAfterDispose": {
+    "id": "D-001",
+    "status": "disposed",
+    "disposition": {
+      "action": "return-slip",
+      "at": 45,
+      "proof": "RETURN-A-45",
+      "note": "迟到证据与已在外 A 冲突；追到 m26 出借依据后办真实退回并待重新核定",
+      "decidedAt": "2026-12-02T16:33:58.065Z",
+      "handoverId": "ho-a09354ef"
+    }
+  },
+  "plan": {
+    "generatedAt": "2026-12-02T16:33:58.084Z",
+    "asOfMinute": null,
+    "reviewConfig": {
+      "ports": 1,
+      "slots": [
+        [
+          18,
+          24
+        ]
+      ],
+      "proofExpectedAt": 24,
+      "transportAfterProof": 4,
+      "stagingAt": 15,
+      "stagingReturnMinutes": 6
+    },
+    "occupancy": [
+      {
+        "resource": "车辆待装区",
+        "activity": "B 提前备装（车次 show-1）",
+        "box": "B",
+        "trip": "show-1",
+        "start": 15,
+        "end": 27,
+        "state": "loaded",
+        "receiptProof": "staging-B",
+        "note": "备装实收 staging-B；27 分钟装车签收 vehicle-D30"
+      },
+      {
+        "resource": "复核工位 #1（唯一）",
+        "activity": "复核 A（订单 endurance）",
+        "box": "A",
+        "start": 18,
+        "end": 24,
+        "plannedEnd": 24,
+        "confirmedAt": 24,
+        "state": "confirmed",
+        "commandId": "bench-proof",
+        "receiptProof": "calibration-24",
+        "note": "工位确认回证于 24 分钟（calibration-24）"
+      },
+      {
+        "resource": "独立展陈路线",
+        "activity": "C 独立路线交接（side）",
+        "box": "C",
+        "order": "side",
+        "start": 20,
+        "end": 20,
+        "state": "slip-recorded",
+        "receiptProof": null,
+        "note": "C 有 C-normal 普通证书与 independent 路线，不受 A/B 冲突影响"
+      },
+      {
+        "resource": "借还柜出借口",
+        "activity": "借出 A→endurance",
+        "box": "A",
+        "order": "endurance",
+        "trip": null,
+        "start": 26,
+        "end": 26,
+        "state": "receipt",
+        "receiptProof": "loan-A26",
+        "note": "现场回证 loan-a / loan-A26"
+      },
+      {
+        "resource": "车辆清单 show-1",
+        "activity": "B 装车签收",
+        "box": "B",
+        "trip": "show-1",
+        "start": 27,
+        "end": 27,
+        "state": "signed",
+        "receiptProof": "vehicle-D30",
+        "note": "loaded 回证 loaded-b / vehicle-D30：车辆已签收所列实体"
+      },
+      {
+        "resource": "借还柜归还口",
+        "activity": "归还 B→display",
+        "box": "B",
+        "order": "display",
+        "trip": "show-1",
+        "start": 36,
+        "end": 36,
+        "state": "receipt",
+        "receiptProof": "return-B36",
+        "note": "现场回证 returned-b / return-B36"
+      },
+      {
+        "resource": "借还柜归还口",
+        "activity": "归还 A→endurance",
+        "box": "A",
+        "order": "endurance",
+        "trip": null,
+        "start": 45,
+        "end": 45,
+        "state": "slip-recorded",
+        "receiptProof": "RETURN-A-45",
+        "note": "值班登记退回凭单 undefined（无设备回证报告，按现场凭单入账）"
+      }
+    ],
+    "promises": [
+      {
+        "order": "display",
+        "label": "普通展陈（到点有一只普通用途盒）",
+        "grade": "ordinary",
+        "cutoff": 30,
+        "substitutionAllowed": true,
+        "trip": "show-1",
+        "activeBox": "B",
+        "steps": [
+          {
+            "step": "早班预约 A",
+            "minute": 9,
+            "done": true,
+            "detail": "9 分钟 reserve display→A"
+          },
+          {
+            "step": "交接前授权替换 A→B",
+            "minute": 15,
+            "done": true,
+            "detail": "展陈授权替换；旧票 A 同步失效，两张票不同时有效"
+          },
+          {
+            "step": "实物清单与提前备装 B",
+            "minute": 15,
+            "done": true,
+            "detail": "备装实收 staging-B@15"
+          },
+          {
+            "step": "发车前装车签收",
+            "minute": 27,
+            "deadline": 30,
+            "done": true,
+            "detail": "loaded 回证 vehicle-D30@27"
+          }
+        ],
+        "status": "secured",
+        "securedAt": 27,
+        "slack": 3,
+        "note": "B 于 27 分钟凭 vehicle-D30 签收，早于截止 30；清单当前可查步骤：已签收 vehicle-D30 且已退回 return-B36，实体释放"
+      },
+      {
+        "order": "endurance",
+        "label": "耐久长试（装机窗口前拿到有证可做长试的盒）",
+        "grade": "durable",
+        "cutoff": 28,
+        "proofDeadline": 24,
+        "transportAfterProof": 4,
+        "box": "A",
+        "durableCandidates": [
+          {
+            "box": "A",
+            "verdict": "eligible",
+            "evidenceReady": true,
+            "limit": 2,
+            "coldRange": [
+              2,
+              2
+            ],
+            "viablePath": "唯一可在 [18,24) 复核窗口内收窄时钟并达到耐久额度 2 的盒"
+          },
+          {
+            "box": "B",
+            "verdict": "unrated",
+            "evidenceReady": true,
+            "limit": 0,
+            "coldRange": [
+              3,
+              3
+            ],
+            "viablePath": "limits.durable=0 且只有普通证书 B-normal，领到也无法开始长试"
+          },
+          {
+            "box": "C",
+            "verdict": "eligible",
+            "evidenceReady": false,
+            "limit": 1,
+            "coldRange": [
+              0,
+              0
+            ],
+            "viablePath": "无温区装入证据且持普通证书 C-normal，另有 side 独立路线（截止 21），不能顶替耐久"
+          }
+        ],
+        "steps": [
+          {
+            "step": "耐久组请求（需有证长试盒）",
+            "minute": 13,
+            "done": true,
+            "detail": "13 分钟 request endurance"
+          },
+          {
+            "step": "候选资格核定（B durable=0 不可；A 时钟歧义）",
+            "minute": 13,
+            "done": true,
+            "detail": "A 当前 durable 结论 eligible"
+          },
+          {
+            "step": "唯一复核工位预约 [18,24)",
+            "minute": 18,
+            "done": true,
+            "detail": "命令号 bench-proof，状态 confirmed"
+          },
+          {
+            "step": "跨网关换代接班人续办",
+            "minute": 20,
+            "done": true,
+            "detail": "boot 409 后按新代次游标继续，命令/回证绑定保留"
+          },
+          {
+            "step": "clockVerified 收窄偏移",
+            "minute": 24,
+            "deadline": 24,
+            "done": true,
+            "detail": "回证 read-12 / calibration-24，offset=[0,0]"
+          },
+          {
+            "step": "A 耐久资格成立（冷藏 2 ≤ 额度 2）",
+            "minute": 24,
+            "done": true,
+            "detail": "当前结论 eligible，冷藏界 {\"min\":2,\"max\":2,\"perBoot\":[{\"boot\":\"bootA\",\"drift\":[0,0],\"min\":2,\"max\":2,\"atMin\":0,\"atMax\":0}]}"
+          },
+          {
+            "step": "A 借给耐久组（真实 loan 回证）",
+            "minute": 26,
+            "deadline": 28,
+            "done": true,
+            "detail": "loan 回证 loan-a / loan-A26@26"
+          }
+        ],
+        "status": "secured",
+        "securedAt": 26,
+        "slack": 2,
+        "proofSlack": 0,
+        "eligibilityVerdict": "eligible",
+        "note": "复核证明 24（最晚 24）+ 运输 4 = 28 ≤ 截止 28；A 于 26 借出（loan-A26）"
+      },
+      {
+        "order": "side",
+        "label": "侧边普通展陈（C 独立路线）",
+        "grade": "ordinary",
+        "cutoff": 21,
+        "box": "C",
+        "steps": [
+          {
+            "step": "侧边请求（独立路线）",
+            "minute": 16,
+            "done": true,
+            "detail": "16 分钟 request side"
+          },
+          {
+            "step": "C 既有普通用途证据 C-normal",
+            "minute": null,
+            "done": true,
+            "detail": "证书 C-normal（case）"
+          },
+          {
+            "step": "独立路线交接",
+            "minute": 20,
+            "deadline": 21,
+            "done": true,
+            "detail": "凭单 undefined@20"
+          }
+        ],
+        "status": "secured",
+        "securedAt": 20,
+        "slack": 1,
+        "eligibilityVerdict": "eligible",
+        "note": "C 的既有现场证据与独立路线不受 A/B 标签冲突或复核迟到影响"
+      }
+    ],
+    "contingency": {
+      "criticalDeadlines": {
+        "reviewProofLatest": 24,
+        "enduranceInstallLatest": 28,
+        "displayLoadLatest": 30,
+        "sideHandoverLatest": 21
+      },
+      "scenarios": [
+        {
+          "id": "review-proof-late",
+          "trigger": "clockVerified 复核回证推迟到 29 分钟",
+          "affected": [
+            {
+              "order": "endurance",
+              "outcome": "missed",
+              "reason": "29+4=33 > 装机截止 28"
+            }
+          ],
+          "surviving": [
+            "display",
+            "side"
+          ],
+          "action": "耐久组不能用普通资格盒开工；升级调度寻找备用耐久盒或顺延装机窗口；展陈改用已签收 B、侧边 C 照常。"
+        },
+        {
+          "id": "review-proof-missing",
+          "trigger": "复核工位回证缺失/设备代次后旧事件未重送",
+          "affected": [
+            {
+              "order": "endurance",
+              "outcome": "blocked",
+              "reason": "A 的时钟偏移停留在 [-2,1]，冷藏上界 3 > 耐久额度 2，资格无法核定；B durable=0"
+            }
+          ],
+          "surviving": [
+            "display",
+            "side"
+          ],
+          "action": "接班人执行 recover：按新 boot 游标续拉、核对 /commands 中 observed 回证；必要时让面板重送同一回证（同请求号幂等）。"
+        },
+        {
+          "id": "display-load-late",
+          "trigger": "show-1 的 loaded 签收迟到至 31 分钟",
+          "affected": [
+            {
+              "order": "display",
+              "outcome": "missed",
+              "reason": "装车签收 31 > 截止 30"
+            }
+          ],
+          "surviving": [
+            "endurance",
+            "side"
+          ],
+          "action": "若 B 仍在待装区，可改从柜内直接领普通盒并重新登记清单；若 B 已提前移交待装区，恢复柜内可领须先办退回（约 6 分钟）。"
+        },
+        {
+          "id": "staged-box-return-to-cabinet",
+          "trigger": "提前收进待装区的 B 需改派柜内任务",
+          "affected": [
+            {
+              "order": "display",
+              "outcome": "redo-required",
+              "reason": "待装区有实收记录，未办退回前柜内不可领；退回处置约 6 分钟"
+            }
+          ],
+          "surviving": [
+            "endurance",
+            "side"
+          ],
+          "action": "对 B 提交 return 命令并取得 returned 现场回证（如 return-B36），台账释放柜内可用；若清单已签收，保留原行与退回证明后按同 trip 重办新行。"
+        },
+        {
+          "id": "late-opening-conflict",
+          "trigger": "29 分钟送达 openingObserved 区间 [3,6]（迟到证据）",
+          "affected": [
+            {
+              "order": "endurance",
+              "outcome": "disposed",
+              "reason": "证据与已借出的 A 存在时间/位置关联候选"
+            }
+          ],
+          "surviving": [
+            "display",
+            "side"
+          ],
+          "discrepancyId": "D-001",
+          "action": "冲突已按处置闭环；依据链与回证留痕保留。"
+        }
+      ],
+      "currentPromises": {
+        "display": {
+          "status": "secured",
+          "securedAt": 27,
+          "slack": 3
+        },
+        "endurance": {
+          "status": "secured",
+          "securedAt": 26,
+          "slack": 2
+        },
+        "side": {
+          "status": "secured",
+          "securedAt": 20,
+          "slack": 1
+        }
+      }
+    },
+    "candidates": {
+      "durable": [
+        {
+          "box": "A",
+          "tag": "K",
+          "location": "rack",
+          "verdict": "eligible",
+          "evidenceReady": true,
+          "limit": 2,
+          "coldRange": [
+            2,
+            2
+          ],
+          "certificates": [],
+          "reasons": [
+            "冷藏暴露联合范围 [2, 2] 分钟，保守上界 2 ≤ durable 额度 2"
+          ]
+        },
+        {
+          "box": "B",
+          "tag": "K",
+          "location": "cabinet",
+          "verdict": "unrated",
+          "evidenceReady": true,
+          "limit": 0,
+          "coldRange": [
+            3,
+            3
+          ],
+          "certificates": [],
+          "reasons": [
+            "盒 B 没有 durable 等级额度（limits.durable=0）也没有该等级现场证书"
+          ]
+        },
+        {
+          "box": "C",
+          "tag": "L",
+          "location": "side-cabinet",
+          "verdict": "eligible",
+          "evidenceReady": false,
+          "limit": 1,
+          "coldRange": [
+            0,
+            0
+          ],
+          "certificates": [],
+          "reasons": [
+            "盒 C 没有任何温区读头记录或已确认装入段；暴露只能按 0 计，资格不能由温区证据现场核定",
+            "冷藏暴露联合范围 [0, 0] 分钟，保守上界 0 ≤ durable 额度 1"
+          ]
+        }
+      ],
+      "ordinary": [
+        {
+          "box": "A",
+          "tag": "K",
+          "location": "rack",
+          "verdict": "eligible",
+          "evidenceReady": true,
+          "limit": 9,
+          "coldRange": [
+            2,
+            2
+          ],
+          "certificates": [],
+          "reasons": [
+            "冷藏暴露联合范围 [2, 2] 分钟，保守上界 2 ≤ ordinary 额度 9"
+          ]
+        },
+        {
+          "box": "B",
+          "tag": "K",
+          "location": "cabinet",
+          "verdict": "eligible",
+          "evidenceReady": true,
+          "limit": 9,
+          "coldRange": [
+            3,
+            3
+          ],
+          "certificates": [
+            "B-normal"
+          ],
+          "reasons": [
+            "冷藏暴露联合范围 [3, 3] 分钟，保守上界 3 ≤ ordinary 额度 9"
+          ]
+        },
+        {
+          "box": "C",
+          "tag": "L",
+          "location": "side-cabinet",
+          "verdict": "eligible",
+          "evidenceReady": false,
+          "limit": 8,
+          "coldRange": [
+            0,
+            0
+          ],
+          "certificates": [
+            "C-normal"
+          ],
+          "reasons": [
+            "盒 C 没有任何温区读头记录或已确认装入段；暴露只能按 0 计，资格不能由温区证据现场核定",
+            "冷藏暴露联合范围 [0, 0] 分钟，保守上界 0 ≤ ordinary 额度 8"
+          ]
+        }
+      ]
+    },
+    "headline": {
+      "secured": [
+        "display",
+        "endurance",
+        "side"
+      ],
+      "pending": [],
+      "keyAnswer": "复核证明准点（24）时三项承诺均可兑现；若复核回证迟到至 29，耐久（28 硬截止）无法兑现，展陈（B 已 27 签收）与侧边（C 20 交接）仍可兑现。",
+      "lateProofScenario": {
+        "id": "review-proof-late",
+        "trigger": "clockVerified 复核回证推迟到 29 分钟",
+        "affected": [
+          {
+            "order": "endurance",
+            "outcome": "missed",
+            "reason": "29+4=33 > 装机截止 28"
+          }
+        ],
+        "surviving": [
+          "display",
+          "side"
+        ],
+        "action": "耐久组不能用普通资格盒开工；升级调度寻找备用耐久盒或顺延装机窗口；展陈改用已签收 B、侧边 C 照常。"
+      }
+    }
+  },
+  "finalTrip": {
+    "trip": "show-1",
+    "exists": true,
+    "order": "display",
+    "signed": true,
+    "furthestStep": "released",
+    "furthestLabel": "已签收 vehicle-D30 且已退回 return-B36，实体释放",
+    "rows": [
+      {
+        "id": "row-prior-show-1",
+        "trip": "show-1",
+        "order": "display",
+        "boxSerial": "A",
+        "loadedProof": null,
+        "role": "prior",
+        "status": "prior-unsigned",
+        "stagedProof": null,
+        "returnProof": null,
+        "linkedRowId": null,
+        "note": "consumer.json 沿用的上一轮样例行；合同允许 loadedProof 为 null",
+        "createdAt": "2026-12-02T16:33:57.589Z",
+        "fields": {
+          "trip": "show-1",
+          "order": "display",
+          "boxSerial": "A",
+          "loadedProof": null
+        },
+        "usability": {
+          "step": "prepared",
+          "label": "清单已登记，尚无现场回证",
+          "level": 1
+        },
+        "eligibility": {
+          "verdict": "eligible",
+          "grade": "ordinary",
+          "reasons": [
+            "冷藏暴露联合范围 [2, 2] 分钟，保守上界 2 ≤ ordinary 额度 9"
+          ]
+        },
+        "openConflict": null,
+        "usableNow": false
+      },
+      {
+        "id": "row-show-1-mx6cie3x-1",
+        "trip": "show-1",
+        "order": "display",
+        "boxSerial": "B",
+        "loadedProof": "vehicle-D30",
+        "role": "primary",
+        "status": "released",
+        "stagedProof": "staging-B",
+        "stagedMinute": 15,
+        "returnProof": "return-B36",
+        "returnMinute": 36,
+        "linkedRowId": null,
+        "note": "交接前替换：原票 T-display-A-morning（A）已失效；展陈台授权交接前替换；A 转唯一复核工位消除时钟歧义",
+        "createdAt": "2026-12-02T16:33:57.741Z",
+        "loadedMinute": 27,
+        "fields": {
+          "trip": "show-1",
+          "order": "display",
+          "boxSerial": "B",
+          "loadedProof": "vehicle-D30"
+        },
+        "usability": {
+          "step": "released",
+          "label": "已签收 vehicle-D30 且已退回 return-B36，实体释放",
+          "level": 4
+        },
+        "eligibility": {
+          "verdict": "eligible",
+          "grade": "ordinary",
+          "reasons": [
+            "冷藏暴露联合范围 [3, 3] 分钟，保守上界 3 ≤ ordinary 额度 9"
+          ]
+        },
+        "openConflict": null,
+        "usableNow": false
+      }
+    ],
+    "consumerRows": [
+      {
+        "trip": "show-1",
+        "order": "display",
+        "boxSerial": "A",
+        "loadedProof": null
+      },
+      {
+        "trip": "show-1",
+        "order": "display",
+        "boxSerial": "B",
+        "loadedProof": "vehicle-D30"
+      }
+    ]
+  },
+  "finalStatus": {
+    "stateDir": "/workspace/.ledger/drill",
+    "schema": 1,
+    "devices": {
+      "thermal": {
+        "key": "thermal",
+        "source": "thermal",
+        "role": "温区与复核仪",
+        "wire": "object",
+        "url": "http://127.0.0.1:45821",
+        "boot": 2,
+        "tail": 2,
+        "cursor": 2,
+        "generations": [
+          {
+            "boot": 2,
+            "at": "2026-12-02T16:33:57.853Z",
+            "businessMinute": 20,
+            "via": "panel/reboot"
+          }
+        ]
+      },
+      "counter": {
+        "key": "counter",
+        "source": "counter",
+        "role": "车边和借还柜",
+        "wire": "lines",
+        "url": "http://127.0.0.1:40169",
+        "boot": 1,
+        "tail": 5,
+        "cursor": 5,
+        "generations": []
+      }
+    },
+    "orders": [
+      {
+        "id": "display",
+        "grade": "ordinary",
+        "cutoff": 30,
+        "substitutionAllowed": true,
+        "earlyListAt": 15,
+        "status": "reserved",
+        "box": "B",
+        "ticketId": "T-display-B-replace"
+      },
+      {
+        "id": "endurance",
+        "grade": "durable",
+        "cutoff": 28,
+        "status": "requested",
+        "box": null,
+        "ticketId": null
+      },
+      {
+        "id": "side",
+        "grade": "ordinary",
+        "cutoff": 21,
+        "status": "reserved",
+        "box": "C",
+        "ticketId": "T-side-C"
+      }
+    ],
+    "boxes": [
+      {
+        "serial": "A",
+        "tag": "K",
+        "planLocation": "rack",
+        "status": "returned",
+        "currentOrder": null,
+        "currentTrip": null,
+        "runtimeNote": "计划装入位置 rack",
+        "conflictHold": false
+      },
+      {
+        "serial": "B",
+        "tag": "K",
+        "planLocation": "cabinet",
+        "status": "returned",
+        "currentOrder": null,
+        "currentTrip": null,
+        "runtimeNote": "计划装入位置 cabinet"
+      },
+      {
+        "serial": "C",
+        "tag": "L",
+        "planLocation": "side-cabinet",
+        "status": "handed-over",
+        "currentOrder": "side",
+        "currentTrip": null,
+        "runtimeNote": "计划装入位置 side-cabinet"
+      }
+    ],
+    "ticketCount": 3,
+    "activeTickets": [
+      {
+        "id": "T-display-B-replace",
+        "kind": "replacement",
+        "order": "display",
+        "grade": "ordinary",
+        "box": "B",
+        "status": "active",
+        "at": 15,
+        "reason": "展陈台授权交接前替换；A 转唯一复核工位消除时钟歧义",
+        "supersedes": "T-display-A-morning",
+        "chainId": "T-display-A-morning",
+        "createdAt": "2026-12-02T16:33:57.741Z"
+      },
+      {
+        "id": "T-side-C",
+        "kind": "reserve",
+        "order": "side",
+        "grade": "ordinary",
+        "box": "C",
+        "status": "active",
+        "at": 16,
+        "note": null,
+        "chainId": null,
+        "qualificationAtReserve": {
+          "verdict": "eligible",
+          "reasons": [
+            "盒 C 没有任何温区读头记录或已确认装入段；暴露只能按 0 计，资格不能由温区证据现场核定",
+            "冷藏暴露联合范围 [0, 0] 分钟，保守上界 0 ≤ ordinary 额度 8"
+          ]
+        },
+        "createdAt": "2026-12-02T16:33:57.801Z"
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev-7999f275",
+        "box": "A",
+        "order": "endurance",
+        "device": "thermal",
+        "port": 1,
+        "slot": [
+          18,
+          24
+        ],
+        "scheduledAt": 18,
+        "commandId": "bench-proof",
+        "status": "confirmed",
+        "commandPhase": "observed",
+        "proof": {
+          "offset": [
+            0,
+            0
+          ],
+          "narrowed": [
+            0,
+            0
+          ],
+          "proof": "calibration-24",
+          "receiptKey": "read-12",
+          "at": 24,
+          "evidenceId": "ev-4-read-12"
+        },
+        "history": [
+          {
+            "at": "2026-12-02T16:33:57.821Z",
+            "action": "scheduled",
+            "minute": 18
+          },
+          {
+            "at": "2026-12-02T16:33:57.831Z",
+            "action": "command-accepted",
+            "phase": "accepted",
+            "outcome": "accepted"
+          },
+          {
+            "at": "2026-12-02T16:33:57.908Z",
+            "action": "receipt-observed",
+            "receiptKey": "read-12",
+            "minute": 24
+          }
+        ],
+        "createdAt": "2026-12-02T16:33:57.821Z",
+        "commandReceiptKey": "read-12",
+        "confirmedAt": 24,
+        "bootLabel": "bootA",
+        "driftBefore": [
+          -2,
+          1
+        ],
+        "driftAfter": [
+          0,
+          0
+        ],
+        "driftBeforeSnapshot": {
+          "bootA": [
+            -2,
+            1
+          ],
+          "bootB": [
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "handovers": [
+      {
+        "id": "ho-78c9325d",
+        "kind": "stage",
+        "box": "B",
+        "order": "display",
+        "trip": "show-1",
+        "at": 15,
+        "commandId": "stage-B-show-1",
+        "device": "counter",
+        "status": "applied",
+        "receipt": {
+          "key": "read-12",
+          "proof": "staging-B",
+          "minute": 15,
+          "payload": {
+            "serial": "B",
+            "trip": "show-1",
+            "proof": "staging-B",
+            "command": "stage-B-show-1"
+          },
+          "evidenceId": "ev-3-read-12"
+        },
+        "slip": false,
+        "note": null,
+        "history": [
+          {
+            "at": "2026-12-02T16:33:57.759Z",
+            "action": "created"
+          },
+          {
+            "at": "2026-12-02T16:33:57.769Z",
+            "action": "command-submitted",
+            "phase": "accepted",
+            "outcome": "accepted"
+          }
+        ],
+        "createdAt": "2026-12-02T16:33:57.759Z",
+        "commandPhase": "observed",
+        "appliedAt": "2026-12-02T16:33:57.790Z",
+        "commandReceiptKey": "read-12"
+      },
+      {
+        "id": "ho-965bdfb9",
+        "kind": "dispatch",
+        "box": "C",
+        "order": "side",
+        "trip": null,
+        "at": 20,
+        "commandId": null,
+        "device": null,
+        "status": "applied",
+        "receipt": {
+          "key": null,
+          "proof": "C-independent-route-20",
+          "minute": 20,
+          "slip": true
+        },
+        "slip": true,
+        "note": "C 有 C-normal 普通证书与 independent 路线，不受 A/B 冲突影响",
+        "history": [
+          {
+            "at": "2026-12-02T16:33:57.810Z",
+            "action": "created"
+          }
+        ],
+        "createdAt": "2026-12-02T16:33:57.810Z",
+        "appliedAt": "2026-12-02T16:33:57.812Z"
+      },
+      {
+        "id": "ho-dde6aad9",
+        "kind": "loan",
+        "box": "A",
+        "order": "endurance",
+        "trip": null,
+        "at": 26,
+        "commandId": "loan-A-endurance",
+        "device": "counter",
+        "status": "applied",
+        "receipt": {
+          "key": "loan-a",
+          "proof": "loan-A26",
+          "minute": 26,
+          "payload": {
+            "serial": "A",
+            "order": "endurance",
+            "proof": "loan-A26",
+            "command": "loan-A-endurance"
+          },
+          "evidenceId": "ev-5-loan-a"
+        },
+        "slip": false,
+        "note": null,
+        "history": [
+          {
+            "at": "2026-12-02T16:33:57.918Z",
+            "action": "created"
+          },
+          {
+            "at": "2026-12-02T16:33:57.928Z",
+            "action": "command-submitted",
+            "phase": "accepted",
+            "outcome": "accepted"
+          }
+        ],
+        "createdAt": "2026-12-02T16:33:57.918Z",
+        "commandPhase": "observed",
+        "appliedAt": "2026-12-02T16:33:57.951Z",
+        "commandReceiptKey": "loan-a"
+      },
+      {
+        "id": "ho-81007165",
+        "kind": "load",
+        "box": "B",
+        "order": "display",
+        "trip": "show-1",
+        "at": 27,
+        "commandId": "load-B-show-1",
+        "device": "counter",
+        "status": "applied",
+        "receipt": {
+          "key": "loaded-b",
+          "proof": "vehicle-D30",
+          "minute": 27,
+          "payload": {
+            "serial": "B",
+            "trip": "show-1",
+            "proof": "vehicle-D30",
+            "command": "load-B-show-1"
+          },
+          "evidenceId": "ev-6-loaded-b"
+        },
+        "slip": false,
+        "note": null,
+        "history": [
+          {
+            "at": "2026-12-02T16:33:57.961Z",
+            "action": "created"
+          },
+          {
+            "at": "2026-12-02T16:33:57.971Z",
+            "action": "command-submitted",
+            "phase": "accepted",
+            "outcome": "accepted"
+          }
+        ],
+        "createdAt": "2026-12-02T16:33:57.961Z",
+        "commandPhase": "observed",
+        "appliedAt": "2026-12-02T16:33:57.991Z",
+        "commandReceiptKey": "loaded-b"
+      },
+      {
+        "id": "ho-1c7d3033",
+        "kind": "return",
+        "box": "B",
+        "order": "display",
+        "trip": "show-1",
+        "at": 36,
+        "commandId": "return-B-36",
+        "device": "counter",
+        "status": "applied",
+        "receipt": {
+          "key": "returned-b",
+          "proof": "return-B36",
+          "minute": 36,
+          "payload": {
+            "serial": "B",
+            "proof": "return-B36",
+            "command": "return-B-36"
+          },
+          "evidenceId": "ev-8-returned-b"
+        },
+        "slip": false,
+        "note": null,
+        "history": [
+          {
+            "at": "2026-12-02T16:33:58.027Z",
+            "action": "created"
+          },
+          {
+            "at": "2026-12-02T16:33:58.037Z",
+            "action": "command-submitted",
+            "phase": "accepted",
+            "outcome": "accepted"
+          }
+        ],
+        "createdAt": "2026-12-02T16:33:58.027Z",
+        "commandPhase": "observed",
+        "appliedAt": "2026-12-02T16:33:58.055Z",
+        "commandReceiptKey": "returned-b"
+      },
+      {
+        "id": "ho-a09354ef",
+        "kind": "return",
+        "box": "A",
+        "order": "endurance",
+        "trip": null,
+        "at": 45,
+        "commandId": null,
+        "device": null,
+        "status": "applied",
+        "receipt": {
+          "key": null,
+          "proof": "RETURN-A-45",
+          "minute": 45,
+          "slip": true
+        },
+        "slip": true,
+        "note": "冲突 D-001 处置：迟到证据 open-late 关联在外盒 A，办真实退回并待重新核定",
+        "history": [
+          {
+            "at": "2026-12-02T16:33:58.065Z",
+            "action": "created"
+          }
+        ],
+        "createdAt": "2026-12-02T16:33:58.065Z",
+        "appliedAt": "2026-12-02T16:33:58.065Z"
+      }
+    ],
+    "lists": [
+      {
+        "trip": "show-1",
+        "order": "display",
+        "signed": true,
+        "rowCount": 2,
+        "rows": [
+          {
+            "boxSerial": "A",
+            "loadedProof": null,
+            "status": "prior-unsigned"
+          },
+          {
+            "boxSerial": "B",
+            "loadedProof": "vehicle-D30",
+            "status": "released"
+          }
+        ]
+      }
+    ],
+    "discrepancies": [
+      {
+        "id": "D-001",
+        "status": "disposed",
+        "kind": "late-field-evidence-conflict",
+        "evidenceId": "ev-7-open-late",
+        "evidenceKey": "open-late",
+        "device": "thermal",
+        "boot": 2,
+        "eventSeq": 2,
+        "businessMinute": 29,
+        "receivedAt": "2026-12-02T16:33:58.014Z",
+        "reportKind": "openingObserved",
+        "payload": {
+          "range": [
+            3,
+            6
+          ],
+          "certainty": "bounded"
+        },
+        "links": [
+          {
+            "box": "A",
+            "tag": "K",
+            "runtimeStatus": "loaned",
+            "order": "endurance",
+            "trip": null,
+            "handoverIds": [
+              "ho-dde6aad9"
+            ],
+            "temporal": [
+              {
+                "readingId": "seed-reading-A-0",
+                "boot": "bootA",
+                "local": [
+                  6,
+                  9
+                ],
+                "at": "rack",
+                "current": {
+                  "min": 0,
+                  "max": 0,
+                  "possible": false
+                },
+                "historical": {
+                  "min": 0,
+                  "max": 2,
+                  "possible": true
+                },
+                "spatial": [
+                  {
+                    "zone": [
+                      4,
+                      7
+                    ],
+                    "kind": "hot",
+                    "overlapWithLateRange": 2
+                  },
+                  {
+                    "zone": [
+                      7,
+                      15
+                    ],
+                    "kind": "cold",
+                    "overlapWithLateRange": 0
+                  }
+                ]
+              }
+            ],
+            "reasons": [
+              "迟到区间 [3,6] 与该盒读头记录在历史漂移范围内最长可重合 2 分钟",
+              "迟到区间与该盒已确认装入位置的温区段相交（位置关联成立）",
+              "证据来自温区/复核仪，且该设备的复核对象就是此盒"
+            ],
+            "confidence": "strong"
+          },
+          {
+            "box": "B",
+            "tag": "K",
+            "runtimeStatus": "loaded",
+            "order": "display",
+            "trip": "show-1",
+            "handoverIds": [
+              "ho-81007165"
+            ],
+            "temporal": [
+              {
+                "readingId": "seed-reading-B-1",
+                "boot": "bootB",
+                "local": [
+                  2,
+                  5
+                ],
+                "at": "cabinet",
+                "current": {
+                  "min": 2,
+                  "max": 2,
+                  "possible": true
+                },
+                "historical": {
+                  "min": 2,
+                  "max": 2,
+                  "possible": true
+                },
+                "spatial": [
+                  {
+                    "zone": [
+                      0,
+                      20
+                    ],
+                    "kind": "cold",
+                    "overlapWithLateRange": 3
+                  }
+                ]
+              }
+            ],
+            "reasons": [
+              "迟到区间 [3,6] 与该盒读头记录在历史漂移范围内最长可重合 2 分钟",
+              "按已收窄时钟仍有最多 2 分钟重合",
+              "迟到区间与该盒已确认装入位置的温区段相交（位置关联成立）"
+            ],
+            "confidence": "strong"
+          }
+        ],
+        "primaryBox": "A",
+        "primaryOrder": "endurance",
+        "basisTrace": [
+          {
+            "rank": 10,
+            "minute": 13,
+            "step": "order-request",
+            "detail": "订单 endurance（durable，截止 28）到场请求",
+            "source": "case.events"
+          },
+          {
+            "rank": 30,
+            "minute": 18,
+            "step": "review-scheduled",
+            "detail": "唯一复核工位 1 预约时段 [18, 24)，请求号 bench-proof",
+            "id": "rev-7999f275",
+            "commandId": "bench-proof",
+            "port": 1,
+            "slot": [
+              18,
+              24
+            ],
+            "source": "ledger.reviews + device.commands"
+          },
+          {
+            "rank": 40,
+            "minute": 20,
+            "step": "gateway-generation-change",
+            "detail": "温区读头网关换代 boot→2，旧事件游标失效；命令与回证绑定保留，接班人按新 boot 续办",
+            "boot": 2,
+            "source": "device /events 409"
+          },
+          {
+            "rank": 50,
+            "minute": 24,
+            "step": "review-receipt",
+            "detail": "工位确认回证 read-12（calibration-24）：offset=[0,0]，漂移 [-2, 1] → [0, 0]",
+            "id": "rev-7999f275",
+            "receiptKey": "read-12",
+            "proof": "calibration-24",
+            "source": "thermal event clockVerified"
+          },
+          {
+            "rank": 60,
+            "minute": 24,
+            "step": "eligibility-established",
+            "detail": "按回证后偏移重算冷藏暴露 {\"min\":2,\"max\":2,\"perBoot\":[{\"boot\":\"bootA\",\"drift\":[0,0],\"min\":2,\"max\":2,\"atMin\":0,\"atMax\":0}]}，对照 durable 额度 2：eligible（复核前为 ambiguous，冷藏界 {\"min\":0,\"max\":3,\"perBoot\":[{\"boot\":\"bootA\",\"drift\":[-2,1],\"min\":0,\"max\":3,\"atMin\":-2,\"atMax\":1}]}）",
+            "verdictBefore": "ambiguous",
+            "verdictAfter": "eligible",
+            "coldBefore": {
+              "min": 0,
+              "max": 3,
+              "perBoot": [
+                {
+                  "boot": "bootA",
+                  "drift": [
+                    -2,
+                    1
+                  ],
+                  "min": 0,
+                  "max": 3,
+                  "atMin": -2,
+                  "atMax": 1
+                }
+              ]
+            },
+            "coldAfter": {
+              "min": 2,
+              "max": 2,
+              "perBoot": [
+                {
+                  "boot": "bootA",
+                  "drift": [
+                    0,
+                    0
+                  ],
+                  "min": 2,
+                  "max": 2,
+                  "atMin": 0,
+                  "atMax": 0
+                }
+              ]
+            },
+            "limit": 2,
+            "source": "ledger.eligibility"
+          },
+          {
+            "rank": 70,
+            "minute": 26,
+            "step": "handover",
+            "detail": "现场回证 loan-a（loan-A26）生效：loan A→订单 endurance",
+            "id": "ho-dde6aad9",
+            "kind": "loan",
+            "commandId": "loan-A-endurance",
+            "status": "applied",
+            "receipt": {
+              "key": "loan-a",
+              "proof": "loan-A26"
+            },
+            "slip": null,
+            "source": "counter event"
+          }
+        ],
+        "disposition": {
+          "action": "return-slip",
+          "at": 45,
+          "proof": "RETURN-A-45",
+          "note": "迟到证据与已在外 A 冲突；追到 m26 出借依据后办真实退回并待重新核定",
+          "decidedAt": "2026-12-02T16:33:58.065Z",
+          "handoverId": "ho-a09354ef"
+        },
+        "history": [
+          {
+            "at": "2026-12-02T16:33:58.015Z",
+            "action": "opened",
+            "detail": "迟到证据 open-late 与在外支架 A（loaned）形成冲突候选"
+          },
+          {
+            "at": 45,
+            "action": "return-slip",
+            "detail": "迟到证据与已在外 A 冲突；追到 m26 出借依据后办真实退回并待重新核定",
+            "proof": "RETURN-A-45",
+            "note": "迟到证据与已在外 A 冲突；追到 m26 出借依据后办真实退回并待重新核定",
+            "decidedAt": "2026-12-02T16:33:58.065Z",
+            "handoverId": "ho-a09354ef"
+          }
+        ]
+      }
+    ],
+    "evidenceCount": 8,
+    "journalCount": 31,
+    "syncMeta": {
+      "lastSyncAt": {
+        "thermal": "2026-12-02T16:33:58.017Z",
+        "counter": "2026-12-02T16:33:58.056Z"
+      }
+    }
+  },
+  "deviceCommands": {
+    "thermal": [
+      {
+        "id": "bench-proof",
+        "verb": "review",
+        "subject": "A",
+        "signature": "bf321909c40cb2cfae8f24a5104191a60ba191f9755e873b9699e23f6694c010",
+        "phase": "observed",
+        "receipt": "read-12"
+      }
+    ],
+    "counter": [
+      {
+        "id": "stage-B-show-1",
+        "verb": "stage",
+        "subject": "B",
+        "signature": "25d27b00c16b95cb9b72b4a3b04833a518bdfb5e61048763790b5dc1278ecb7a",
+        "phase": "observed",
+        "receipt": "read-12"
+      },
+      {
+        "id": "loan-A-endurance",
+        "verb": "loan",
+        "subject": "A",
+        "signature": "ee9db73ea7769120e05ea235af84e4b52f5e59609d876040b99d78522db62ea4",
+        "phase": "observed",
+        "receipt": "loan-a"
+      },
+      {
+        "id": "load-B-show-1",
+        "verb": "load",
+        "subject": "B",
+        "signature": "f08fd253942ff82267223187927145d69bfbd82c9a1004a496231f23c061c792",
+        "phase": "observed",
+        "receipt": "loaded-b"
+      },
+      {
+        "id": "return-B-36",
+        "verb": "return",
+        "subject": "B",
+        "signature": "af84b498d686c5c6cc8b22bfc8ae275ba009a4cf9f4a1f64875dba0d495fd38d",
+        "phase": "observed",
+        "receipt": "returned-b"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-02T16:33:58.087Z"
+}

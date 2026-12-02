@@ -6,7 +6,12 @@
   "engines": {
     "node": "22.x"
   },
+  "bin": {
+    "ledger": "./ledger.mjs"
+  },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "ledger": "node ledger.mjs",
+    "drill": "node scripts/drill.mjs --fresh"
   }
 }

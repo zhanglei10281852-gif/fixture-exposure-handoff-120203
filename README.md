@@ -23,3 +23,13 @@ npm test
 ## 现场接口
 
 参见 [现场模拟器接口](field-link.md)。两台设备各用独立的状态文件，各自的上报资料及沿用的下游单据字段位于 `inputs/`。`npm test` 包含模拟器回环测试。
+
+## 借还台账工具
+
+本仓库在模拟器与资料之上提供 Node.js 台账 `ledger.mjs`（零依赖，Node 22），把同一剧本做成可实际办理的借还工具：预约、承诺后换盒、唯一复核工位安排、stage/loan/load/return 交接、现场回证同步、网关换代后的接班人 `recover`、迟到证据冲突追溯与新处置、车辆交接簿四字段核对，以及占用时间线和关键交接迟到的承诺分析。领域规则、命令清单与剧本核定结果见 [LEDGER.md](LEDGER.md)。
+
+```sh
+npm test          # 全部测试（资料检查、模拟器回环、台账规则、CLI、真实双机演练与持久化）
+npm run drill     # 启动两台真实模拟器，走完 case.json 全剧本并输出报告
+node ledger.mjs help
+```
