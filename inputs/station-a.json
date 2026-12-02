@@ -1,0 +1,52 @@
+{
+  "source": "thermal",
+  "role": "温区与复核仪",
+  "wire": "object",
+  "commands": [
+    "review"
+  ],
+  "reports": {
+    "rack-a": {
+      "minute": 6,
+      "kind": "hotInterval",
+      "payload": {
+        "zone": "rack",
+        "span": [
+          4,
+          7
+        ],
+        "readingBoot": "bootA",
+        "boxLocal": [
+          6,
+          9
+        ]
+      }
+    },
+    "read-12": {
+      "minute": 24,
+      "kind": "clockVerified",
+      "payload": {
+        "box": "A",
+        "readingBoot": "bootA",
+        "offset": [
+          0,
+          0
+        ],
+        "proof": "calibration-24"
+      },
+      "verb": "review",
+      "subject": "A"
+    },
+    "open-late": {
+      "minute": 29,
+      "kind": "openingObserved",
+      "payload": {
+        "range": [
+          3,
+          6
+        ],
+        "certainty": "bounded"
+      }
+    }
+  }
+}

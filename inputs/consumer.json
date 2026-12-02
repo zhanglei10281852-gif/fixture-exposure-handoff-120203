@@ -1,0 +1,16 @@
+{
+  "consumer": "车辆交接簿",
+  "readback": [
+    "trip",
+    "order",
+    "boxSerial",
+    "loadedProof"
+  ],
+  "prior": {
+    "trip": "show-1",
+    "order": "display",
+    "boxSerial": "A",
+    "loadedProof": null
+  },
+  "contract": "已有交接簿允许 loadedProof 为 null。交接簿一旦有现场签收，换盒需留原行及关联退回证明，新清单可按相同的 trip 查询。"
+}

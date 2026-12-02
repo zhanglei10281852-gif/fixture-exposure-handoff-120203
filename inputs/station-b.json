@@ -1,0 +1,66 @@
+{
+  "source": "counter",
+  "role": "车边和借还柜",
+  "wire": "lines",
+  "commands": [
+    "load",
+    "loan",
+    "return",
+    "stage"
+  ],
+  "reports": {
+    "box-b": {
+      "minute": 8,
+      "kind": "ordinaryCertificate",
+      "payload": {
+        "serial": "B",
+        "label": "K",
+        "grade": "ordinary",
+        "proof": "B-normal"
+      }
+    },
+    "read-12": {
+      "minute": 15,
+      "kind": "staged",
+      "payload": {
+        "serial": "B",
+        "trip": "show-1",
+        "proof": "staging-B"
+      },
+      "verb": "stage",
+      "subject": "B"
+    },
+    "loaded-b": {
+      "minute": 27,
+      "kind": "loadingReceipt",
+      "payload": {
+        "serial": "B",
+        "trip": "show-1",
+        "proof": "vehicle-D30"
+      },
+      "verb": "load",
+      "subject": "B"
+    },
+    "returned-b": {
+      "minute": 36,
+      "kind": "returned",
+      "payload": {
+        "serial": "B",
+        "proof": "return-B36"
+      },
+      "verb": "return",
+      "subject": "B"
+    },
+    "loan-a": {
+      "minute": 26,
+      "kind": "handedOut",
+      "payload": {
+        "serial": "A",
+        "order": "endurance",
+        "proof": "loan-A26"
+      },
+      "verb": "loan",
+      "subject": "A"
+    }
+  }
+}
