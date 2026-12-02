@@ -2,112 +2,179 @@
   "boxes": {
     "A": {
       "tag": "K",
-      "cap": {
+      "limits": {
         "durable": 2,
         "ordinary": 9
-      }
+      },
+      "location": "rack"
     },
     "B": {
       "tag": "K",
-      "cap": {
-        "durable": 1,
+      "limits": {
+        "durable": 0,
         "ordinary": 9
-      }
+      },
+      "location": "cabinet",
+      "ordinaryCertificate": "B-normal"
+    },
+    "C": {
+      "tag": "L",
+      "limits": {
+        "durable": 1,
+        "ordinary": 8
+      },
+      "location": "side-cabinet",
+      "ordinaryCertificate": "C-normal",
+      "route": "independent"
     }
   },
-  "clock": {
-    "old": [
-      0,
-      0
+  "zones": {
+    "rack": [
+      {
+        "span": [
+          4,
+          7
+        ],
+        "hot": true
+      },
+      {
+        "span": [
+          7,
+          15
+        ],
+        "hot": false
+      }
     ],
-    "new": [
-      -2,
-      1
+    "cabinet": [
+      {
+        "span": [
+          0,
+          20
+        ],
+        "hot": false
+      }
     ]
   },
-  "rack": [
-    {
-      "span": [
-        2,
-        6
-      ],
-      "hot": true
-    },
-    {
-      "span": [
-        7,
-        10
-      ],
-      "hot": false
-    }
-  ],
+  "clockRange": {
+    "bootA": [
+      -2,
+      1
+    ],
+    "bootB": [
+      0,
+      0
+    ]
+  },
   "reads": [
     {
       "box": "A",
-      "boot": 2,
+      "boot": "bootA",
       "local": [
-        4,
-        7
+        6,
+        9
       ],
-      "position": "rack"
+      "at": "rack"
     },
     {
       "box": "B",
-      "boot": 6,
+      "boot": "bootB",
       "local": [
         2,
         5
       ],
-      "position": "cabinet"
+      "at": "cabinet"
     }
   ],
+  "review": {
+    "ports": 1,
+    "slots": [
+      [
+        18,
+        24
+      ]
+    ],
+    "proofExpectedAt": 24,
+    "transportAfterProof": 4,
+    "stagingAt": 15,
+    "stagingReturnMinutes": 6
+  },
+  "orders": {
+    "display": {
+      "grade": "ordinary",
+      "cutoff": 30,
+      "substitutionAllowed": true,
+      "earlyListAt": 15
+    },
+    "endurance": {
+      "grade": "durable",
+      "cutoff": 28
+    },
+    "side": {
+      "grade": "ordinary",
+      "cutoff": 21
+    }
+  },
   "events": [
     [
+      9,
       "reserve",
-      "A",
       "display",
-      8
+      "A"
     ],
     [
+      13,
       "request",
-      "A",
-      "durable",
-      7
+      "endurance"
     ],
     [
-      "validateClock",
+      15,
+      "vehicleAsksList",
+      "display"
+    ],
+    [
+      16,
+      "request",
+      "side"
+    ],
+    [
+      18,
+      "benchArrived",
       "A",
-      2,
+      "bench-proof"
+    ],
+    [
+      20,
+      "gatewayRestart",
+      "bootA"
+    ],
+    [
+      24,
+      "clockProof",
+      "A",
+      "bootA",
       [
         0,
         0
       ]
     ],
     [
-      "receipt",
-      "A",
-      "display",
-      8
-    ],
-    [
-      "request",
-      "A",
-      "durable",
-      9
-    ],
-    [
-      "return",
-      "A",
-      "display",
-      10
+      27,
+      "vehicleReady",
+      "display"
     ]
   ],
-  "control": {
-    "missedOpening": [
-      4,
-      9
+  "controls": {
+    "lateProofAt": 29,
+    "duplicate": "bench-proof",
+    "missingOpening": [
+      3,
+      6
     ],
-    "independentBox": "B"
-  },
-  "reviewSlots": 1
+    "returnSlip": [
+      "A",
+      "endurance",
+      45
+    ],
+    "displayVehicleProof": "vehicle-D30"
+  }
 }
